@@ -14,3 +14,9 @@ A first-person 3D racing game inspired by WipEout, played with a wheelbarrow.
 | P, R | Pause, restart |
 | M, N | Mute everything, or just the music |
 | G | Settings |
+
+## Multiplayer
+
+Up to six players can race in a private room. Choose **Multiplayer**, then **Create room**, and send friends the link or the five-character code. The host starts each race.
+
+Browsers in a room connect directly to each other, introduced by the free [PeerJS](https://peerjs.com) service, so there is no game server to run. Players in a room can see each other's network address, and the room closes when the host leaves.
