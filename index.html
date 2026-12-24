@@ -73,6 +73,11 @@ h1{font-size:clamp(34px,5.4vw,66px);margin-top:-18px}h2{font-size:clamp(28px,3.4
 .opt:is(:hover,:focus)>b{color:var(--rose);background-image:linear-gradient(var(--pink),var(--pink))}.opt:focus>output,.opt:hover>output{color:var(--rose)}.opt:focus i.on::before{background:var(--cyan)}.opt:focus{border-bottom-color:var(--sky)}
 /* wheelbarrows: a page with a window onto the track, where the chosen one stands */
 #yard{background:none;overflow-x:hidden}#yard>*{position:relative;z-index:1}#yard>.body{z-index:0;grid-template-columns:minmax(0,.8fr) minmax(0,1.9fr)}#fleet{position:relative;z-index:1}#stand{min-height:170px;border:3px solid var(--sky);box-shadow:0 0 0 6000px #fff}#yard .rule::after{display:none}#fleet button{white-space:nowrap}#stand{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}#stand.held{cursor:grabbing}@media(max-width:480px){#yard .spin{display:none}}
+.show{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px;min-width:0;min-height:0}#stats{position:relative;z-index:1;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 18px}
+#stats div{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:14px;position:relative;font-size:18px;text-transform:uppercase}#stats dt{color:var(--cyan)}#stats dd{margin:0;color:var(--rose)}
+#stats div::before,#stats div::after{content:'';position:absolute;left:0;bottom:0;height:9px;width:100%;background:var(--ice);-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 2px),#0000 calc(10% - 2px) 10%);mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 2px),#0000 calc(10% - 2px) 10%)}#stats div::after{background:linear-gradient(var(--sky),var(--sky)) 0 0/var(--v) 100% no-repeat}
+@media(max-width:900px),(max-height:620px){#stats{gap:6px 12px}#stats div{font-size:15px;padding-bottom:10px}#stats div::before,#stats div::after{height:6px}.show{gap:8px}}
+@media(max-width:760px){#stats{grid-template-columns:1fr 1fr}}
 /* rooms */
 .field{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);align-items:center;gap:14px;border-bottom:3px solid var(--ice);padding:7px 0}.field:focus-within{border-bottom-color:var(--sky)}
 .field span{font-size:18px;letter-spacing:.03em;text-transform:uppercase;color:var(--gold);padding-left:24px;background:linear-gradient(var(--sun),var(--sun)) 0 50%/14px 14px no-repeat}.field span b{font-weight:400;color:var(--rose)}.field:focus-within span{color:var(--rose);background-image:linear-gradient(var(--pink),var(--pink))}
@@ -99,6 +104,7 @@ h1{font-size:clamp(34px,5.4vw,66px);margin-top:-18px}h2{font-size:clamp(28px,3.4
 @media(max-height:620px) and (min-width:561px){#fleet{gap:0}#fleet button{min-height:36px;font-size:24px}#yard>.body{grid-template-columns:minmax(0,.7fr) minmax(0,1.6fr)}#stand{min-height:150px}}
 @media(min-height:621px) and (max-height:850px) and (min-width:561px){#fleet{gap:0}#fleet button{min-height:0;height:calc((100vh - 330px)/8);padding-top:0;padding-bottom:0;font-size:clamp(24px,calc((100vh - 330px)/14),32px)}}
 @media(max-height:500px) and (min-width:561px){#yard>.body{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}#fleet{display:grid;grid-auto-flow:column;grid-template:repeat(4,auto)/1fr 1fr;align-content:start;gap:0 6px}#fleet button{font-size:19px;min-height:34px;padding-left:26px}}
+@media(max-width:760px) and (min-height:621px),(max-width:560px){#fleet{display:grid;grid-auto-flow:column;grid-template:repeat(4,auto)/1fr 1fr;gap:0 6px}#fleet button{font-size:clamp(17px,5.8vw,28px);min-height:44px;padding-left:26px}#yard>.body{grid-template-rows:auto minmax(270px,1fr)}}@media(max-width:560px) and (max-height:740px){#fleet button{min-height:35px}#stand{min-height:110px}#yard>.body{grid-template-rows:auto minmax(190px,1fr);gap:8px;padding-top:8px}#stats{gap:2px 12px}}@media(max-width:350px){#yard .foot{gap:10px;font-size:15px}}
 </style>
 </head>
 <body>
@@ -205,7 +211,7 @@ h1{font-size:clamp(34px,5.4vw,66px);margin-top:-18px}h2{font-size:clamp(28px,3.4
     <svg class="mark" viewBox="0 0 92 62" fill="none" stroke="#5fd3f3" stroke-width="6"><circle cx="24" cy="38" r="20"/><circle cx="24" cy="38" r="10"/><path d="M24 18H52L74 6M40 26H56L80 13M44 38H58L86 20" stroke-width="5"/><path d="M66 2H90V26" stroke-width="6"/></svg>
   </div>
   <div><h1 id="yardh">Garage</h1><div class="rule"></div></div>
-  <div class="body"><div class="list" id="fleet"></div><div id="stand" aria-hidden="true"></div></div>
+  <div class="body"><div class="list" id="fleet"></div><div class="show"><div id="stand" aria-hidden="true"></div><dl id="stats" aria-live="polite"></dl></div></div>
   <p id="ysay"></p>
   <div class="foot"><b aria-hidden="true">w:o</b>
     <span><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#0b7fa5"/><path d="M9 12l5-5 5 5M9 16l5 5 5-5" fill="none" stroke="#fff" stroke-width="2.4"/></svg>Select</span>
@@ -249,8 +255,14 @@ const H = {
   pivot: 1.9,       // extra yaw rate when slow or stopped: swings right round on the wheel, rad/s
   coast: 2.6, feet: 9,             // slowing to a halt without thrust; friction once the feet are down, m/s²
   boost: 48, boostTime: .75,
-  wallBounce: .35, wallLoss: .02
+  wallBounce: .35, wallLoss: .02, graze: .35      // speed lost by hitting and by rubbing along a wall
 };
+/* ratings out of 10: speed, thrust, handling, shield. The numbers above are an 8; each point moves them by this much */
+const STATS=['Speed','Thrust','Handling','Shield'], BASE_H={...H}, TOP=(Math.sqrt(H.roll*H.roll+4*H.drag*H.accel)-H.roll)/(2*H.drag);
+const tune=([sp,th,ha,sh])=>{ const B=BASE_H, top=TOP*(1+.04*(sp-8)), h=1+.04*(ha-8), w=1-.16*(sh-8);
+  H.accel=B.accel*(1+.07*(th-8)); H.spool=B.spool*(1+.07*(th-8)); H.drag=(H.accel-H.roll*top)/(top*top);
+  for(const k of ['turn','steerIn','yawLag','grip','gripLeg','legTurn','pivot']) H[k]=B[k]*h;
+  H.wallLoss=B.wallLoss*w; H.graze=B.graze*w; };
 const HALF = 9, LIMIT = 8.1, LAPS = 3, LINE = 24;
 
 const $ = i => document.getElementById(i), V = (x,y,z) => new THREE.Vector3(x,y,z);
@@ -994,23 +1006,23 @@ const ball=(x,y,z,r,m,to)=>{ const o=add(new THREE.SphereGeometry(1,20,14),m,to)
 /* ── The fleet. Rails: z, distance out, half width, half height, height off the ground. Tray: its last three corners. Paint: b dark, w body, o accent, k black ── */
 const REAR=[[-.955,.337,.037,.036,.892],[-1.09,.343,.047,.050,.848]], kit={};
 const FLEET=[
-  {name:'Lagoon',say:'The house special. Blue, white and orange, to go with the suit.',works:'LAGOON WORKS',word:'lift with your legs',
+  {name:'Lagoon',stats:[7,9,9,8],say:'The house special. Blue, white and orange, to go with the suit.',works:'LAGOON WORKS',word:'lift with your legs',
     C:{b:'#0a5cbc',w:'#eaeff1',o:'#fb7510',k:'#181720',r:'#d22b2b',g:'#b9c3ca'},P:[0x0a5cbc,0xe8eff2,0xfb7510],lamp:0xff9a3c,
     PR:[...REAR,[-1.24,.404,.052,.062,.782],[-1.45,.484,.062,.090,.742],[-1.80,.500,.074,.116,.722],[-2.15,.494,.080,.116,.712],[-2.50,.448,.080,.098,.702],[-2.95,.330,.062,.066,.688],[-3.24,.190,.045,.045,.680]],
     tray:[[.42,-1.29],[.45,-1.93],[.27,-2.18]],jets:[[0,1]],aux:[-.158,.158],spokes:5},
-  {name:'Barracuda',say:'Wide shoulders, slim waist, round nose. One big burner.',
+  {name:'Barracuda',stats:[10,6,6,9],say:'Wide shoulders, slim waist, round nose. One big burner.',
     C:{b:'#7d0d12',w:'#f7bf14',o:'#cf171b',k:'#181519',r:'#fff3df',g:'#8d0f14'},P:[0x8a0f14,0xf7bd12,0xcf171b],lamp:0xffb53c,jets:[[0,1.12]],aux:[],spokes:5,wide:1.5,tyre:1.25,stance:.695,rim:2},
-  {name:'Zephyr',say:'A short faceted wedge with a manta at the back. Smooth, polite, very quick.',
+  {name:'Zephyr',stats:[7,8,10,8],say:'A short faceted wedge with a manta at the back. Smooth, polite, loves a corner.',
     C:{b:'#0b4a66',w:'#1c86ad',o:'#f7c21d',k:'#15181f',r:'#eef3f4',g:'#f7c21d'},P:[0xf7c21d,0xeaf0f1,0x1c86ad],lamp:0xffd257,jets:[[-.095,.80],[.095,.80]],aux:[],spokes:7,wide:.7,tyre:.88,stance:.768},
-  {name:'Iklwa',say:'Two blades, a seat for the bricks and a wheel with nothing in the middle.',
+  {name:'Iklwa',stats:[8,8,9,7],say:'Two blades, a seat for the bricks and a wheel with nothing in the middle.',
     C:{b:'#15171d',w:'#2065c4',o:'#d9d84a',k:'#121318',r:'#e9eef2',g:'#262a33'},P:[0x2065c4,0xe9eef2,0xd9d84a],lamp:0xdcff66,jets:[[-.118,.52],[0,.52],[.118,.52]],aux:[],spokes:0,hollow:1,tyre:.95,stance:.75},
-  {name:'Hayate',say:'Two pontoons, two wheels, two moods. Twice the wheelbarrow, half the wobble.',
+  {name:'Hayate',stats:[7,10,7,8],say:'Two pontoons, two wheels, two moods. Twice the wheelbarrow, half the wobble.',
     C:{b:'#f0ae16',w:'#dedbd3',o:'#d0125f',k:'#191719',r:'#d0125f',g:'#cfcabd'},P:[0xf0ae16,0xeae7df,0xd0125f],lamp:0xff5aa8,jets:[[0,.92]],aux:[[-.405,.700],[-.505,.700],[.405,.700],[.505,.700]],spokes:0,tyre:.78,twin:.47,stance:.625},
-  {name:'Rimba',say:'A big painted leaf with a yellow tail. Runs on fruit, handles like a cat.',
+  {name:'Rimba',stats:[8,7,9,7],say:'A big painted leaf with a yellow tail. Runs on fruit, handles like a cat.',
     C:{b:'#49b4e6',w:'#f2efe4',o:'#f07a14',k:'#1a1b20',r:'#f6d321',g:'#3a3d45'},P:[0x49b4e6,0xf6d321,0xf07a14],lamp:0xffe24a,jets:[[0,1]],aux:[],spokes:6,tyre:1.05,stance:.735},
-  {name:'Phaeton',say:'High back, low nose, two fins. Built light, so please hold on.',
+  {name:'Phaeton',stats:[10,7,7,6],say:'High back, low nose, two fins. Built light, so please hold on.',
     C:{b:'#e95a1b',w:'#b3146a',o:'#e95a1b',k:'#1b161c',r:'#f3f0f1',g:'#8f8a90'},P:[0xb3146a,0xf1eef0,0xe95a1b],lamp:0xff7cc4,jets:[[0,.8]],aux:[],spokes:12,tyre:.84,stance:.745},
-  {name:'Vostok',say:'A purple fork for very large dinners. Two prongs, two wheels, no arguments.',
+  {name:'Vostok',stats:[8,7,8,9],say:'A purple fork for very large dinners. Two prongs, two wheels, no arguments.',
     C:{b:'#3a1258',w:'#55207b',o:'#d6409f',k:'#17131c',r:'#d5d7dc',g:'#8d9098'},P:[0x55207b,0xc6cad1,0xd6409f],lamp:0xc890ff,jets:[[-.1,.8],[.1,.8]],aux:[],spokes:0,tyre:.92,twin:.455,stance:.555}
 ];
 /* Paint for the closed hulls, drawn as blueprints in metres: a side view for each flank [z,y] and one from above [z,x] */
@@ -1788,7 +1800,7 @@ const craft=D=>{
 /* wheel out one of the fleet; each is built the first time it is wanted */
 const garage=[]; let ride=-1, enrol=null, dress=null, redye=null, stance=.345, twin=0;
 const fit=n=>{ if(n===ride) return; const was=garage[ride], fresh=!garage[n], g=garage[n]=garage[n]||craft(FLEET[n]); if(was){ barrow.remove(was.body); was.art.forEach(t=>t.dispose()); }
-  ({body,wheel,pods}=g); jet.cones=g.cones; jet.halos=g.halos; jet.skid=g.skid; jet.rotors=g.rotors; jet.bay=g.bay; jet.fans=g.fans; jet.flaps=g.flaps; jet.paddles=g.paddles; jet.glow=g.glow; barrow.add(body); ride=n; stance=g.D.stance||.345; twin=g.D.twin||0; if(fresh&&enrol) enrol(body); if(dress) dress(g.D); };
+  ({body,wheel,pods}=g); jet.cones=g.cones; jet.halos=g.halos; jet.skid=g.skid; jet.rotors=g.rotors; jet.bay=g.bay; jet.fans=g.fans; jet.flaps=g.flaps; jet.paddles=g.paddles; jet.glow=g.glow; barrow.add(body); ride=n; tune(g.D.stats); stance=g.D.stance||.345; twin=g.D.twin||0; if(fresh&&enrol) enrol(body); if(dress) dress(g.D); };
 { let n=0; try{ n=Math.max(0,FLEET.findIndex(q=>q.name===localStorage.getItem('wheelout-barrow'))); }catch{} fit(n); }
 /* arms: two-bone, solved each frame from shoulder to wrist */
 const limb=(prof,m)=>{ const o=new THREE.Mesh(lathe(prof,28).rotateX(Math.PI/2),m); o.frustumCulled=false; o.castShadow=true; rig.add(o); return o; };
@@ -1980,7 +1992,7 @@ function readInput(){
 function autopilot(){
   const v=Math.max(8,p.vf), k=lerp(frameAt(p.s+v*.18).kr,frameAt(p.s+v*.45).kr,.5), aim=clamp(-p.x*.03-p.vx*.012,-.3,.3);
   let tight=0; for(let q=0;q<=1.3;q+=.13) tight=Math.max(tight,Math.abs(frameAt(p.s+v*q).kr)*(1-q*.22)); const w=(k*v+(aim-p.a)*3.2+k*v*.22)/H.turn, fast=tight*v;
-  Object.assign(input,{steer:clamp(w,-1,1),thrust:fast>1.42?0:1,legL:w<-1.12?1:0,legR:w>1.12?1:0,pull:p.h>.3||fast>1.85?1:0});
+  Object.assign(input,{steer:clamp(w,-1,1),thrust:fast>1.42*H.turn/BASE_H.turn?0:1,legL:w<-1.12?1:0,legR:w>1.12?1:0,pull:p.h>.3||fast>1.85*H.turn/BASE_H.turn?1:0});
   if(Math.abs(p.a)>1.2) Object.assign(input,{steer:p.a>0?-1:1,thrust:0,legL:0,legR:0,pull:1});
 }
 
@@ -2035,7 +2047,7 @@ function step(dt,live){
   /* walls */
   if(Math.abs(p.x)>LIMIT){ const d=Math.sign(p.x); p.x=LIMIT*d;
     if(p.vx*d>0){ const hit=p.vx*d; p.vx*=-H.wallBounce; p.vf*=1-Math.min(.4,hit*H.wallLoss); if(hit>2.5) events.hit=Math.max(events.hit,hit)*1; events.side=d; }
-    events.scrape=d; p.vf*=1-.35*dt; const back=Math.cos(p.a)<0, toward=back?Math.PI-Math.abs(p.a):Math.abs(p.a); if(p.a*d>0) p.a-=d*(back?-1:1)*Math.min(toward,2.2*dt)*(1-slow); }
+    events.scrape=d; p.vf*=1-H.graze*dt; const back=Math.cos(p.a)<0, toward=back?Math.PI-Math.abs(p.a):Math.abs(p.a); if(p.a*d>0) p.a-=d*(back?-1:1)*Math.min(toward,2.2*dt)*(1-slow); }
 
   /* boost pads */
   const at=((p.s%LEN)+LEN)%LEN, pad=p.h<.4&&PADS.find(q=>at>q.s&&at<q.s+q.len&&Math.abs(p.x-q.x)<q.half+.4);
@@ -2371,7 +2383,7 @@ const chart=(()=>{ const cv=$('map'), g=cv.getContext('2d'); let key='', P=[];
 function screens(dt,t){ const box=!$('menu').hidden?$('say'):!$('gfx').hidden?$('gsay'):!$('hold').hidden?$('hsay'):!$('yard').hidden?$('ysay'):!$('room').hidden?$('rsay'):null; if(!box) return; if(box.id==='hsay') chart(t); if(box.id==='say'&&pickN<3) wire(t); if(said<=saying.length){ said=Math.min(saying.length+1,said+dt*42); } const s=saying.slice(0,said|0)+(t%1<.55?'_':''); if(box.textContent!==s) box.textContent=s; }
 /* ───────────── Garage ───────────── */
 const stage=[], bays=FLEET.map((q,i)=>{ const b=document.createElement('button'); b.textContent=q.name; $('fleet').append(b); b.addEventListener('focus',()=>choose(i)); b.addEventListener('click',()=>{ if(ride===i&&b.dataset.on) leave(); else { b.focus({preventScroll:true}); choose(i); } }); return b; });
-function choose(n){ if(n!==ride&&!orbit.own) orbit.a=2.35; fit(n); bays.forEach((b,i)=>{ b.setAttribute('aria-current',i===n); b.dataset.on=''; }); setTimeout(()=>{ if(ride===n) bays[n].dataset.on=1; },250); tell(FLEET[n].say); try{ localStorage.setItem('wheelout-barrow',FLEET[n].name); }catch{} }
+function choose(n){ if(n!==ride&&!orbit.own) orbit.a=2.35; fit(n); bays.forEach((b,i)=>{ b.setAttribute('aria-current',i===n); b.dataset.on=''; }); setTimeout(()=>{ if(ride===n) bays[n].dataset.on=1; },250); tell(FLEET[n].say); $('stats').innerHTML=FLEET[n].stats.map((v,i)=>`<div style="--v:${v*10}%"><dt>${STATS[i]}</dt><dd>${v}</dd></div>`).join(''); try{ localStorage.setItem('wheelout-barrow',FLEET[n].name); }catch{} }
 function visit(){ $('menu').hidden=$('room').hidden=true; $('fps').hidden=true; $('yard').hidden=false; $('yard').scrollTop=0; reset(); p.s=40; Object.assign(orbit,{a:2.35,e:.36,own:false,held:null,va:0,ve:0}); $('stand').classList.remove('held'); stage.length=0; for(const o of rig.children) if(o!==camera&&o!==barrow&&o.visible){ stage.push(o); } bays[ride].focus({preventScroll:true}); choose(ride); lineUp(); }
 function shutYard(){ for(const o of stage) o.visible=true; hands(true); PL.show(view.z>.8); $('yard').hidden=true; reset(); p.s=40; lineUp(); }
 function leave(){ shutYard(); if(net.on){ net.back(); return; } $('menu').hidden=false; $('fps').hidden=!set.fps; facts(); pick(2,true); }
@@ -2467,7 +2479,7 @@ const rivals=(()=>{
 
 /* ───────────── Rooms: one player hosts, the others connect straight to that browser, and the host passes everything on ───────────── */
 const net=(()=>{
-  const VER=1, MAX=6, SITE='azazellus.github.io/wheelout', LIB='https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js', SRI='sha512-iFU+yF1keEaLDC9HEwPfLMSRaS0unBHE14GEgx6pQKJXjp5v0tvX8xpfp2lgJ62XEjbYp/M5C3CAmej/PWXMyA==', ABC='ACDEFGHJKMNPRTUVWXY34679', CUT=60000;
+  const VER=2, MAX=6, SITE='azazellus.github.io/wheelout', LIB='https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js', SRI='sha512-iFU+yF1keEaLDC9HEwPfLMSRaS0unBHE14GEgx6pQKJXjp5v0tvX8xpfp2lgJ62XEjbYp/M5C3CAmej/PWXMyA==', ABC='ACDEFGHJKMNPRTUVWXY34679', CUT=60000;
   let peer=null, link=null, host=false, state='off', code='', me=0, seq=0, R=null, off=0, rtt=1e9, conns=new Map(), sent=0, flushed=0, pend=new Map(), raced=0, timer=0, waitT=0, tries=0, told=-1, laps0=new Map(), session=0, phase='';
   const now=()=>performance.now()+off, tidy=s=>String(s??'').replace(/[^\p{L}\p{N} ._'-]/gu,'').trim().slice(0,12)||'Player', num=(v,a,b)=>Number.isFinite(v)?clamp(v,a,b):null;
   const post=(c,m)=>{ try{ if(c?.open) c.send(m); }catch{} }, mine=()=>R?.list.find(q=>q.id===me), racers=()=>R?R.list.filter(q=>q.race===R.race):[], myName=()=>tidy($('rname').value);
