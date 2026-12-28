@@ -1027,7 +1027,7 @@ const FLEET=[
 ];
 /* Paint for the closed hulls, drawn as blueprints in metres: a side view for each flank [z,y] and one from above [z,x] */
 const blueprint=(D,B)=>g=>{ const C=D.C, k=620; g.lineJoin='round'; g.fillStyle=B?'#fff':C.w; g.fillRect(0,0,2048,2048);
-  const view=(m,fy)=>{ const X=z=>m?2048-(-.9-z)*568:(-.9-z)*568, Q=p=>p.map(([z,y])=>[X(z),fy(y)]), path=(p,shut)=>{ g.beginPath(); Q(p).forEach(([x,y],i)=>g[i?'lineTo':'moveTo'](x,y)); if(shut) g.closePath(); }; return {
+  const view=(m,fy,y0,y1)=>{ const X=z=>m?2048-(-.9-z)*568:(-.9-z)*568, Q=p=>p.map(([z,y])=>[X(z),fy(y)]), path=(p,shut)=>{ g.beginPath(); Q(p).forEach(([x,y],i)=>g[i?'lineTo':'moveTo'](x,y)); if(shut) g.closePath(); }, own=o=>{ for(const n in o){ const f=o[n]; o[n]=(...a)=>{ g.save(); g.beginPath(); g.rect(0,y0,2048,y1-y0); g.clip(); f(...a); g.restore(); }; } return o; }; return own({
     area:(c,p)=>{ if(B) return; path(p,1); g.fillStyle=c; g.fill(); },
     seam:(p,w=3)=>{ if(B){ path(p); g.strokeStyle='#8a8a8a'; g.lineWidth=w+4; g.stroke(); g.strokeStyle='#333'; g.lineWidth=w; g.stroke(); } else { path(p); g.strokeStyle='rgba(20,22,34,.07)'; g.lineWidth=22; g.stroke(); g.strokeStyle='rgba(14,16,28,.78)'; g.lineWidth=w; g.stroke(); } },
     edge:(p,c,w)=>{ if(B) return; path(p); g.strokeStyle=c; g.lineWidth=w*k; g.lineCap='butt'; g.stroke(); },
@@ -1035,8 +1035,8 @@ const blueprint=(D,B)=>g=>{ const C=D.C, k=620; g.lineJoin='round'; g.fillStyle=
     dot:(z,y,r=.005)=>{ g.fillStyle=B?'#666':'rgba(16,18,30,.6)'; g.beginPath(); g.arc(X(z),fy(y),r*k,0,7); g.fill(); },
     disc:(z,y,r,c)=>{ if(B) return; g.fillStyle=c; g.beginPath(); g.arc(X(z),fy(y),r*k,0,7); g.fill(); },
     text:(t,z,y,h,c,{sx=1,rot=0,font}={})=>{ if(B) return; g.save(); g.translate(X(z),fy(y)); g.rotate(m?-rot:rot); g.scale(sx,1); if(font){ g.font=`${h*k}px ${font}`; g.fillStyle=c; g.textAlign='center'; g.textBaseline='middle'; g.fillText(t,0,0); } else lettering(g,t,0,0,h*k,c); g.restore(); },
-    hatch:(z,y,n,c,w=.02,h=.07,lean=.03)=>{ if(B) return; g.fillStyle=c; for(let i=0;i<n;i++){ const a=z-i*w*2; path([[a-lean,y],[a-lean-w,y],[a-w,y-h],[a,y-h]],1); g.fill(); } } }; };
-  const S=[view(0,y=>(1.15-y)*k),view(1,y=>651+(1.15-y)*k)], T=view(0,x=>1302+(x+.6)*k), BIG='"FX300","Oxanium",sans-serif', LIST='"Assegai","Oxanium",sans-serif', far=1.2;
+    hatch:(z,y,n,c,w=.02,h=.07,lean=.03)=>{ if(B) return; g.fillStyle=c; for(let i=0;i<n;i++){ const a=z-i*w*2; path([[a-lean,y],[a-lean-w,y],[a-w,y-h],[a,y-h]],1); g.fill(); } } }); };
+  const S=[view(0,y=>(1.15-y)*k,0,651),view(1,y=>651+(1.15-y)*k,651,1302)], T=view(0,x=>1302+(x+.6)*k,1302,2048), BIG='"FX300","Oxanium",sans-serif', LIST='"Assegai","Oxanium",sans-serif', far=1.2;
   D.paint({S,T,C,B,g,BIG,LIST});
   if(!B){ let q=D.name.length*77; const R=()=>(q=(q*16807)%2147483647)/2147483647; g.font='700 12px "Istok Web",sans-serif'; g.lineWidth=1.4; for(let i=0;i<1100;i++){ const x=R()*2048,y=R()*2048,l=8+R()*50; g.strokeStyle=R()<.5?'rgba(20,24,40,.10)':'rgba(255,255,255,.18)'; g.beginPath(); g.moveTo(x,y); g.lineTo(x+l,y+(R()-.5)*10); g.stroke(); } for(let i=0;i<420;i++){ const x=R()*2048,y=R()*2048,z=1+R()*4; g.fillStyle=R()<.6?'rgba(60,62,72,.45)':'rgba(230,234,236,.55)'; g.fillRect(x,y,z*(1+R()*3),z); } for(let i=0;i<130;i++){ g.fillStyle='rgba(30,26,34,.05)'; g.fillRect(R()*2048,R()*2048,20+R()*150,5+R()*26); } } };
 const shut=(a,b,lo=0,hi=1.2,lean=0)=>[[a,hi],[b,hi],[b-lean,lo],[a-lean,lo]];
@@ -1343,7 +1343,7 @@ const craft=D=>{
       const [E,I]=sh(1,s*.012), [E2]=sh(-1,0), fan=(E,I)=>[[E[0],E[1],I[1]],[E[0],I[1],I[0]],[E[1],E[2],I[1]],[E[2],I[2],I[1]],[E[2],E[3],I[2]],[E[3],I[3],I[2]],[E[3],E[4],I[3]],[E[4],E[5],I[4]],[E[4],I[4],I[3]],[E[5],E[6],I[4]],[E[6],E[7],I[4]],[E[7],I[3],I[4]],[E[7],I[2],I[3]],[E[7],E[8],I[2]],[E[8],I[1],I[2]],[E[8],I[0],I[1]],[E[8],E[0],I[0]]];
       const face=(T,out)=>T.map(t=>{ const n=V(...t[1]).sub(V(...t[0])).cross(V(...t[2]).sub(V(...t[0]))); return (n.x*s+n.y*.8>0)===out?t:[t[0],t[2],t[1]]; }), rim=[]; for(let i=0;i<E.length;i++){ const k=(i+1)%E.length, a=E[i],b=E[k],d=E2[k],e=E2[i], m=[s*c[0],c[1],c[2]]; for(const t of [[a,b,d],[a,d,e]]){ const n=V(...t[1]).sub(V(...t[0])).cross(V(...t[2]).sub(V(...t[0]))), o=V((a[0]+d[0])/2-m[0],(a[1]+d[1])/2-m[1],(a[2]+d[2])/2-m[2]); rim.push(n.dot(o)<0?[t[0],t[2],t[1]]:t); } }
       const flatIn=E2.map((p,i)=>[E2[i],E2[(i+1)%E2.length],[s*.540,.52,-1.42]]); facet(face(fan(E,I),true),SHEET,{deg:14,flat:2}); facet(rim,BLACK_P,{deg:14}); facet(face(flatIn,false),BLACK_P,{deg:14});
-      for(let i=0;i<4;i++){ const k=i*.052; tile(flip(s,[[.548,.675-k,-1.12-k*.2],[.574,.650-k,-1.12-k*.2],[.578,.650-k,-1.38-k*.2],[.552,.675-k,-1.38-k*.2]].map(([x,y,z])=>[x+k*.95+.004,y+.004,z])),.006,GAP,{r:.004}); }
+      { /* four level bars, all the same length, lying in the flat panel under the painted ticks */ const [A,b,d]=[E[8],E[7],I[2]].map(p=>V(...p)), n=b.sub(A).cross(d.sub(A)), at=(z,y)=>[A.x-(n.y*(y-A.y)+n.z*(z-A.z))/n.x,y,z]; for(let i=0;i<4;i++){ const y=.536-i*.027; tile([at(-1.08,y),at(-1.08,y-.014),at(-1.28,y-.014),at(-1.28,y)],.006,GAP,{r:.002,sink:.010}); } }
       foot(s,.768); strut([s*.30,.57,-1.30],[s*.70,.29,-1.29],.012,.014,DARK);
       grips(s,[[.335,.862,-1.03],[.318,.830,-1.15]]); }
     fork(.128,-2.22);
