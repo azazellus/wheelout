@@ -14,6 +14,9 @@ A first-person 3D racing game inspired by WipEout, played with a wheelbarrow.
 | P, R | Pause, restart |
 | M, N | Mute everything, or just the music |
 | G | Settings |
+| F | Full screen |
+
+A gamepad works too: stick to steer, A to thrust, triggers for the airbrakes, Y for the camera and Start to pause. In the menus, A confirms and B goes back.
 
 ## Multiplayer
 
